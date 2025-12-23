@@ -1,11 +1,24 @@
 "use client";
 
 import React, { useEffect, useState } from 'react';
-import { LayoutDashboard, Calendar, Users, DollarSign, Settings } from 'lucide-react';
+import {
+    LayoutDashboard,
+    Calendar,
+    Users,
+    DollarSign,
+    Settings,
+    Bell,
+    FileText,
+    Gift,
+    Inbox
+} from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export function Sidebar() {
     const [userName, setUserName] = useState('Dr. Roberto');
     const [userRole, setUserRole] = useState('Ortodontista');
+    const pathname = usePathname();
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -16,55 +29,65 @@ export function Sidebar() {
         }
     }, []);
 
+    const isActive = (path: string) => pathname === path;
+
+    const navItems = [
+        { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
+        { name: 'Agenda', path: '/dashboard/availability', icon: Calendar },
+        { name: 'Documentos', path: '/dashboard/documents', icon: FileText },
+        { name: 'Solicitações', path: '/dashboard/requests', icon: Inbox },
+        { name: 'Notificações', path: '/dashboard/notifications', icon: Bell },
+        { name: 'Prêmios', path: '/dashboard/rewards', icon: Gift },
+        { name: 'Financeiro', path: '/dashboard/finance', icon: DollarSign }, // Placeholder
+        { name: 'Configurações', path: '/dashboard/settings', icon: Settings }, // Placeholder
+    ];
+
     return (
-        <aside className="hidden md:flex flex-col w-72 h-full bg-surface-light dark:bg-surface-dark border-r border-[#dee3e3] dark:border-[#2a3434] p-6 z-20">
-            {/* Logo Area */}
-            <div className="flex items-center gap-3 mb-10 px-2">
-                <div className="bg-primary/20 p-2 rounded-xl">
-                    <div className="text-primary font-bold text-xl">F</div>
-                </div>
-                <div className="flex flex-col">
-                    <h1 className="text-text-main dark:text-white text-lg font-bold leading-tight">Finezza</h1>
-                    <p className="text-text-secondary text-xs font-medium tracking-wide uppercase">Odontologia</p>
-                </div>
-            </div>
-
-            {/* Navigation Links */}
-            <nav className="flex flex-col gap-2 flex-1">
-                <a href="#" className="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/10 text-primary dark:text-primary transition-colors">
-                    <LayoutDashboard size={24} />
-                    <span className="text-sm font-bold">Dashboard</span>
-                </a>
-                <a href="#" className="flex items-center gap-3 px-4 py-3 rounded-xl text-text-secondary hover:bg-background-light dark:hover:bg-white/5 transition-colors group">
-                    <Calendar size={24} className="group-hover:text-text-main dark:group-hover:text-white transition-colors" />
-                    <span className="text-sm font-medium group-hover:text-text-main dark:group-hover:text-white transition-colors">Agenda</span>
-                </a>
-                <a href="#" className="flex items-center gap-3 px-4 py-3 rounded-xl text-text-secondary hover:bg-background-light dark:hover:bg-white/5 transition-colors group">
-                    <Users size={24} className="group-hover:text-text-main dark:group-hover:text-white transition-colors" />
-                    <span className="text-sm font-medium group-hover:text-text-main dark:group-hover:text-white transition-colors">Pacientes</span>
-                </a>
-                <a href="#" className="flex items-center gap-3 px-4 py-3 rounded-xl text-text-secondary hover:bg-background-light dark:hover:bg-white/5 transition-colors group">
-                    <DollarSign size={24} className="group-hover:text-text-main dark:group-hover:text-white transition-colors" />
-                    <span className="text-sm font-medium group-hover:text-text-main dark:group-hover:text-white transition-colors">Finanças</span>
-                </a>
-                <a href="#" className="flex items-center gap-3 px-4 py-3 rounded-xl text-text-secondary hover:bg-background-light dark:hover:bg-white/5 transition-colors group">
-                    <Settings size={24} className="group-hover:text-text-main dark:group-hover:text-white transition-colors" />
-                    <span className="text-sm font-medium group-hover:text-text-main dark:group-hover:text-white transition-colors">Configurações</span>
-                </a>
-            </nav>
-
-            {/* User Profile */}
-            <div className="mt-auto pt-6 border-t border-[#dee3e3] dark:border-[#2a3434]">
-                <div className="flex items-center gap-3 px-2">
-                    <div
-                        className="bg-center bg-no-repeat bg-cover rounded-full h-10 w-10 border-2 border-primary"
-                        style={{ backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDlap0ZeUOhYVM50CpGyYnjuPyv2dyUyLZfsakEpKZt5J4MMhxccuhveYQEwVCXd802OEjcEE5nck8E0m40O-F49XuLcumvaJnCJ33_mE2Kzk6vJK6ej5ngoQd9jAdwiISA8zsroNdo4GC9JQVWtuNxzd-lH0nhOihMFt8EoVQtx1aVceGS3sQpl1E3f5XTgdHkADrnD88NPVpMqslVYHq3gD3Ff6jfDcovw8Kp0idm9odlzlnVlvLVddadQ0YkzmiGaGXmvgSvAg")' }}
-                    ></div>
-                    <div className="flex flex-col">
-                        <p className="text-text-main dark:text-white text-sm font-bold">{userName}</p>
-                        <p className="text-text-secondary text-xs">{userRole}</p>
+        <aside className="hidden lg:flex flex-col w-[280px] h-full bg-white dark:bg-[#1a2632] border-r border-[#f0f2f4] dark:border-[#2a3642] shrink-0 z-20">
+            <div className="flex flex-col h-full p-4 justify-between">
+                <div className="flex flex-col gap-4">
+                    {/* User Profile in Sidebar */}
+                    <div className="flex gap-3 items-center px-2 py-2">
+                        <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 bg-gray-200" style={{ backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuCLODPFUfjtOZ4wtq3astoMChd8KLn-BSNxasgRNJqC-q2GDvhh1VdGRgAVgZZVpNpgdo3BViEaZp3LczmpzeU3XsT4-N_go34jdRZZB8Lbf3GNKoufnnnK33nPUEQWGzGD6_6a_wPQK2EFsdzyAizkSUDxkZZ8W8b5FQDIIVE4bK4zxRY8wC-fEbgfFRQnB3_F1Jq-qldILpTEEPnSMpyIPhkWP9NAoJVe4cevt_2t15FHGaZlNaxXK_TV4nGfdn_WZLfGPh4q5A")' }}></div>
+                        <div className="flex flex-col">
+                            <h1 className="text-[#111418] dark:text-white text-base font-bold leading-normal">{userName}</h1>
+                            <p className="text-secondary-text text-sm font-normal leading-normal">{userRole}</p>
+                        </div>
                     </div>
+
+                    {/* Navigation Links */}
+                    <nav className="flex flex-col gap-2 mt-4">
+                        {navItems.map((item) => (
+                            <Link
+                                key={item.path}
+                                href={item.path}
+                                className={`flex items-center gap-3 px-3 py-2 rounded-xl transition-colors group ${isActive(item.path)
+                                        ? 'bg-primary/10 dark:bg-primary/20'
+                                        : 'hover:bg-[#f0f2f4] dark:hover:bg-[#2a3642]'
+                                    }`}
+                            >
+                                <item.icon
+                                    size={20}
+                                    className={`${isActive(item.path)
+                                            ? 'text-primary'
+                                            : 'text-[#111418] dark:text-slate-300 group-hover:text-primary'
+                                        }`}
+                                />
+                                <p className={`text-sm font-medium leading-normal ${isActive(item.path)
+                                        ? 'text-primary dark:text-blue-300 font-bold'
+                                        : 'text-[#111418] dark:text-slate-200'
+                                    }`}>
+                                    {item.name}
+                                </p>
+                            </Link>
+                        ))}
+                    </nav>
                 </div>
+
+                <button className="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 bg-primary hover:bg-blue-700 transition-colors text-white text-sm font-bold leading-normal tracking-[0.015em] shadow-lg shadow-blue-500/30">
+                    <span className="mr-2 text-[20px]">+</span>
+                    <span className="truncate">Nova Consulta</span>
+                </button>
             </div>
         </aside>
     );
