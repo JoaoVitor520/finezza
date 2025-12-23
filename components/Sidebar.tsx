@@ -62,20 +62,20 @@ export function Sidebar() {
                                 key={item.path}
                                 href={item.path}
                                 className={`flex items-center gap-3 px-3 py-2 rounded-xl transition-colors group ${isActive(item.path)
-                                        ? 'bg-primary/10 dark:bg-primary/20'
-                                        : 'hover:bg-[#f0f2f4] dark:hover:bg-[#2a3642]'
+                                    ? 'bg-primary/10 dark:bg-primary/20'
+                                    : 'hover:bg-[#f0f2f4] dark:hover:bg-[#2a3642]'
                                     }`}
                             >
                                 <item.icon
                                     size={20}
                                     className={`${isActive(item.path)
-                                            ? 'text-primary'
-                                            : 'text-[#111418] dark:text-slate-300 group-hover:text-primary'
+                                        ? 'text-primary'
+                                        : 'text-[#111418] dark:text-slate-300 group-hover:text-primary'
                                         }`}
                                 />
                                 <p className={`text-sm font-medium leading-normal ${isActive(item.path)
-                                        ? 'text-primary dark:text-blue-300 font-bold'
-                                        : 'text-[#111418] dark:text-slate-200'
+                                    ? 'text-primary dark:text-blue-300 font-bold'
+                                    : 'text-[#111418] dark:text-slate-200'
                                     }`}>
                                     {item.name}
                                 </p>
@@ -84,10 +84,24 @@ export function Sidebar() {
                     </nav>
                 </div>
 
-                <button className="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 bg-primary hover:bg-blue-700 transition-colors text-white text-sm font-bold leading-normal tracking-[0.015em] shadow-lg shadow-blue-500/30">
-                    <span className="mr-2 text-[20px]">+</span>
-                    <span className="truncate">Nova Consulta</span>
-                </button>
+                <div className="flex flex-col gap-2">
+                    <button className="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 bg-primary hover:bg-blue-700 transition-colors text-white text-sm font-bold leading-normal tracking-[0.015em] shadow-lg shadow-blue-500/30">
+                        <span className="mr-2 text-[20px]">+</span>
+                        <span className="truncate">Nova Consulta</span>
+                    </button>
+                    <button
+                        onClick={() => {
+                            if (typeof window !== 'undefined') {
+                                localStorage.removeItem('user_role');
+                                localStorage.removeItem('user_name');
+                                window.location.href = '/login';
+                            }
+                        }}
+                        className="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-900/20 text-slate-600 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 transition-colors text-sm font-bold leading-normal tracking-[0.015em]"
+                    >
+                        Sair
+                    </button>
+                </div>
             </div>
         </aside>
     );
